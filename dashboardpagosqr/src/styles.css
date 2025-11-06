@@ -1,0 +1,403 @@
+/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== ESTILOS PARA SWEETALERT2 - TEMA BANCO AZTECA ===== */
+
+/* Variables de colores Banco Azteca */
+:root {
+  --azteca-green: #00A859;
+  --azteca-green-dark: #008745;
+  --azteca-green-light: #00C66C;
+  --azteca-dark: #1a1a1a;
+  --azteca-gray: #4a4a4a;
+}
+
+/* Asegurar que el popup esté al frente */
+.swal-front {
+  z-index: 10000 !important;
+}
+
+/* Contenedor principal */
+.swal2-container {
+  z-index: 9999 !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Popup principal */
+.swal2-popup {
+  border-radius: 16px !important;
+  padding: 30px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+  border: 2px solid var(--azteca-green) !important;
+  background: white !important;
+}
+
+/* Título del popup */
+.swal2-title {
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+  color: var(--azteca-dark) !important;
+  margin-bottom: 10px !important;
+  text-shadow: none !important;
+}
+
+/* Contenido HTML */
+.swal2-html-container {
+  font-size: 1rem !important;
+  color: var(--azteca-gray) !important;
+  line-height: 1.6 !important;
+  margin: 20px 0 !important;
+}
+
+/* ===== ÍCONOS ===== */
+
+/* Ícono de éxito */
+.swal2-icon.swal2-success {
+  border-color: var(--azteca-green) !important;
+}
+
+.swal2-icon.swal2-success [class^='swal2-success-line'] {
+  background-color: var(--azteca-green) !important;
+}
+
+.swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(0, 168, 89, 0.3) !important;
+}
+
+.swal2-success-circular-line-left,
+.swal2-success-circular-line-right {
+  background-color: white !important;
+}
+
+/* Ícono de error */
+.swal2-icon.swal2-error {
+  border-color: #dc3545 !important;
+}
+
+.swal2-icon.swal2-error [class^='swal2-x-mark-line'] {
+  background-color: #dc3545 !important;
+}
+
+/* Ícono de advertencia */
+.swal2-icon.swal2-warning {
+  border-color: var(--azteca-green) !important;
+  color: var(--azteca-green) !important;
+}
+
+/* Ícono de info */
+.swal2-icon.swal2-info {
+  border-color: var(--azteca-green) !important;
+  color: var(--azteca-green) !important;
+}
+
+/* Ícono de pregunta */
+.swal2-icon.swal2-question {
+  border-color: var(--azteca-green) !important;
+  color: var(--azteca-green) !important;
+}
+
+/* Contenedor de botones */
+.swal2-actions {
+  gap: 12px !important;
+  margin-top: 25px !important;
+  flex-wrap: wrap !important;
+}
+
+/* ===== ESTILOS DE BOTONES ===== */
+
+/* Estilos base para todos los botones */
+.swal2-confirm,
+.swal2-cancel,
+.swal2-deny {
+  font-weight: 600 !important;
+  padding: 12px 28px !important;
+  border-radius: 8px !important;
+  font-size: 16px !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  color: white !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  margin: 0 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Botón de confirmar (principal) - Verde Banco Azteca */
+.swal2-confirm {
+  background: linear-gradient(135deg, var(--azteca-green), var(--azteca-green-dark)) !important;
+  box-shadow: 0 4px 12px rgba(0, 168, 89, 0.4) !important;
+  order: 1 !important;
+}
+
+.swal2-confirm:hover {
+  background: linear-gradient(135deg, var(--azteca-green-light), var(--azteca-green)) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(0, 168, 89, 0.5) !important;
+}
+
+.swal2-confirm:active {
+  transform: translateY(0) !important;
+}
+
+/* Botón de cancelar - Gris */
+.swal2-cancel {
+  background: linear-gradient(135deg, #6c757d, #5a6268) !important;
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3) !important;
+  order: 2 !important;
+}
+
+.swal2-cancel:hover {
+  background: linear-gradient(135deg, #5a6268, #495057) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(108, 117, 125, 0.4) !important;
+}
+
+.swal2-cancel:active {
+  transform: translateY(0) !important;
+}
+
+.swal2-deny:hover {
+  background: linear-gradient(135deg, #c82333, #bd2130) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4) !important;
+}
+
+.swal2-deny:active {
+  transform: translateY(0) !important;
+}
+
+/* Focus visible para accesibilidad */
+.swal2-confirm:focus,
+.swal2-cancel:focus,
+.swal2-deny:focus {
+  outline: 3px solid rgba(0, 168, 89, 0.5) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.3) !important;
+}
+
+/* ===== ANIMACIONES ===== */
+
+/* Animación de entrada del popup */
+.swal2-show {
+  animation: swal2ShowAzteca 0.3s !important;
+}
+
+@keyframes swal2ShowAzteca {
+  0% {
+    transform: scale(0.7) translateY(-20px);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1.05) translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.95) translateY(0);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Animación de salida */
+.swal2-hide {
+  animation: swal2HideAzteca 0.2s !important;
+}
+
+@keyframes swal2HideAzteca {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Efecto shine en botón principal */
+.swal2-confirm::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+
+.swal2-confirm:hover::before {
+  left: 100%;
+}
+
+.swal2-confirm {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .swal2-popup {
+    width: 90% !important;
+    padding: 25px !important;
+  }
+
+  .swal2-title {
+    font-size: 1.5rem !important;
+  }
+
+  .swal2-html-container {
+    font-size: 0.95rem !important;
+  }
+
+  .swal2-confirm,
+  .swal2-cancel,
+  .swal2-deny {
+    font-size: 15px !important;
+    padding: 10px 22px !important;
+  }
+}
+
+/* Móviles */
+@media (max-width: 576px) {
+  .swal2-popup {
+    width: 95% !important;
+    padding: 20px !important;
+  }
+
+  .swal2-title {
+    font-size: 1.3rem !important;
+  }
+
+  .swal2-html-container {
+    font-size: 0.9rem !important;
+  }
+
+  .swal2-actions {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  .swal2-confirm,
+  .swal2-cancel,
+  .swal2-deny {
+    width: 100% !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    padding: 12px 20px !important;
+  }
+}
+
+/* ===== ESTILOS ADICIONALES ===== */
+
+/* Input de SweetAlert */
+.swal2-input,
+.swal2-textarea {
+  border: 2px solid #e0e0e0 !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.swal2-input:focus,
+.swal2-textarea:focus {
+  border-color: var(--azteca-green) !important;
+  box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.15) !important;
+  outline: none !important;
+}
+
+/* Validación de error */
+.swal2-input.swal2-inputerror,
+.swal2-textarea.swal2-inputerror {
+  border-color: #dc3545 !important;
+}
+
+/* Mensaje de validación */
+.swal2-validation-message {
+  background: linear-gradient(135deg, #fff5f5, #ffe8e8) !important;
+  color: #c82333 !important;
+  border-left: 3px solid #dc3545 !important;
+  border-radius: 6px !important;
+  padding: 10px 15px !important;
+  margin-top: 10px !important;
+}
+
+/* Loader/Spinner */
+.swal2-loader {
+  border-color: var(--azteca-green) transparent var(--azteca-green) transparent !important;
+}
+
+/* Timer progress bar */
+.swal2-timer-progress-bar {
+  background: var(--azteca-green) !important;
+}
+
+/* Close button */
+.swal2-close {
+  color: var(--azteca-gray) !important;
+  font-size: 2rem !important;
+  transition: color 0.3s ease !important;
+}
+
+.swal2-close:hover {
+  color: var(--azteca-green) !important;
+}
+
+/* Footer del popup */
+.swal2-footer {
+  border-top: 1px solid #e8e8e8 !important;
+  color: var(--azteca-gray) !important;
+  padding: 15px 20px !important;
+}
+
+/* Styling para checkbox y radio */
+.swal2-checkbox,
+.swal2-radio {
+  margin: 10px 0 !important;
+}
+
+.swal2-checkbox input,
+.swal2-radio input {
+  margin-right: 8px !important;
+}
+
+.swal2-checkbox input:checked,
+.swal2-radio input:checked {
+  accent-color: var(--azteca-green) !important;
+}
+
+/* Select de SweetAlert */
+.swal2-select {
+  border: 2px solid #e0e0e0 !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.swal2-select:focus {
+  border-color: var(--azteca-green) !important;
+  box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.15) !important;
+  outline: none !important;
+}
+
+/* Backdrop personalizado */
+.swal2-backdrop-show {
+  background: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* HTML container con strong destacado en verde */
+.swal2-html-container strong {
+  color: var(--azteca-green) !important;
+  font-weight: 700 !important;
+}

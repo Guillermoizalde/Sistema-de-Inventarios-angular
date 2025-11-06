@@ -1,0 +1,101 @@
+<h1>🧩 Prueba de Registro</h1>
+
+<div class="registro-container">
+  <div class="registro-card">
+    <h2>Registro de Cliente</h2>
+
+    <button (click)="testAlert()" class="btn btn-primary mt-3">Probar SweetAlert</button>
+
+
+    <form [formGroup]="registroForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Campo Nombre -->
+      <div class="form-group">
+        <label for="nombre">Nombre Completo *</label>
+        <input 
+          type="text" 
+          id="nombre" 
+          formControlName="nombre"
+          placeholder="Ej: Juan Pérez García"
+          [class.error]="nombre?.invalid && nombre?.touched">
+        
+        <div class="error-message" *ngIf="nombre?.invalid && nombre?.touched">
+          <span *ngIf="nombre?.errors?.['required']">El nombre es obligatorio</span>
+          <span *ngIf="nombre?.errors?.['minlength']">Mínimo 2 caracteres</span>
+          <span *ngIf="nombre?.errors?.['maxlength']">Máximo 100 caracteres</span>
+        </div>
+      </div>
+
+      <!-- Campo Fecha de Nacimiento -->
+      <div class="form-group">
+        <label for="fechaNacimiento">Fecha de Nacimiento *</label>
+        <input 
+          type="date" 
+          id="fechaNacimiento" 
+          formControlName="fechaNacimiento"
+          [class.error]="fechaNacimiento?.invalid && fechaNacimiento?.touched">
+        
+        <div class="error-message" *ngIf="fechaNacimiento?.invalid && fechaNacimiento?.touched">
+          <span *ngIf="fechaNacimiento?.errors?.['required']">La fecha es obligatoria</span>
+          <span *ngIf="fechaNacimiento?.errors?.['fechaFutura']">La fecha no puede ser futura</span>
+          <span *ngIf="fechaNacimiento?.errors?.['edadMinima']">
+            Debes ser mayor de 18 años para registrarte 
+            (actualmente tienes {{ fechaNacimiento?.errors?.['edadMinima']?.actual }} años)
+          </span>
+        </div>
+      </div>
+
+      <!-- Campo Celular -->
+      <div class="form-group">
+        <label for="celular">Celular *</label>
+        <input 
+          type="tel" 
+          id="celular" 
+          formControlName="celular"
+          placeholder="Ej: 5512345678"
+          maxlength="10"
+          [class.error]="celular?.invalid && celular?.touched">
+        
+        <div class="error-message" *ngIf="celular?.invalid && celular?.touched">
+          <span *ngIf="celular?.errors?.['required']">El celular es obligatorio</span>
+          <span *ngIf="celular?.errors?.['pattern']">Debe tener 10 dígitos numéricos</span>
+        </div>
+      </div>
+
+      <!-- Campo Correo Electrónico -->
+      <div class="form-group">
+        <label for="correoElectronico">Correo Electrónico *</label>
+        <input 
+          type="email" 
+          id="correoElectronico" 
+          formControlName="correoElectronico"
+          placeholder="Ej: correo@ejemplo.com"
+          [class.error]="correoElectronico?.invalid && correoElectronico?.touched">
+        
+        <div class="error-message" *ngIf="correoElectronico?.invalid && correoElectronico?.touched">
+          <span *ngIf="correoElectronico?.errors?.['required']">El correo es obligatorio</span>
+          <span *ngIf="correoElectronico?.errors?.['email']">Formato de correo inválido</span>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn-primary"
+          [disabled]="cargando">
+          <span *ngIf="!cargando">Registrar Cliente</span>
+          <span *ngIf="cargando">Registrando...</span>
+        </button>
+        
+        <button 
+          type="button" 
+          class="btn-secondary"
+          (click)="limpiarFormulario()"
+          [disabled]="cargando">
+          Limpiar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

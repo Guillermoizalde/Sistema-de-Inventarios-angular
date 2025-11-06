@@ -1,0 +1,24 @@
+<h2 class="text-2xl font-bold text-center mt-4 text-green-700">
+  Listado de Clientes
+</h2>
+
+<div class="flex justify-center mt-6">
+  <div class="overflow-x-auto w-full max-w-4xl">
+    <table class="table-auto w-full border border-gray-300 text-center shadow-lg rounded-lg">
+      <thead class="bg-green-100">
+        <tr>
+          <th class="p-2 border">ID</th>
+          <th class="p-2 border">Nombre</th>
+          <th class="p-2 border">Fecha Nacimiento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of clientes" class="hover:bg-green-50">
+          <td class="border p-2">{{ c.id }}</td>
+          <td class="border p-2">{{ c.nombre }}</td>
+          <td class="border p-2">{{ c.fechaNacimiento | date }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

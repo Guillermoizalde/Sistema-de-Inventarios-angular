@@ -1,0 +1,515 @@
+/* ===== PALETA DE COLORES BANCO AZTECA ===== */
+:root {
+  --azteca-green: #00A859;
+  --azteca-green-dark: #008745;
+  --azteca-green-light: #00C66C;
+  --azteca-dark: #1a1a1a;
+  --azteca-gray: #4a4a4a;
+  --azteca-light-gray: #f5f5f5;
+  --azteca-white: #ffffff;
+  --azteca-shadow: rgba(0, 168, 89, 0.2);
+}
+
+/* ===== ESTILOS GENERALES ===== */
+.container-fluid {
+  padding: 15px;
+  background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+  min-height: 100vh;
+}
+
+/* ===== ENCABEZADO ===== */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--azteca-dark);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--azteca-green), var(--azteca-green-dark));
+  border: none;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  color: white;
+  box-shadow: 0 4px 12px var(--azteca-shadow);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 168, 89, 0.4);
+  background: linear-gradient(135deg, var(--azteca-green-light), var(--azteca-green));
+}
+
+/* ===== TABLA ===== */
+.table-responsive {
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 1px solid #e8e8e8;
+}
+
+.table {
+  margin-bottom: 0;
+  background: white;
+}
+
+.table thead {
+  background: linear-gradient(135deg, var(--azteca-green), var(--azteca-green-dark));
+  color: white;
+}
+
+.table thead th {
+  font-weight: 600;
+  border: none;
+  padding: 15px 10px;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.table tbody td {
+  padding: 12px 10px;
+  vertical-align: middle;
+  font-size: 0.9rem;
+  color: var(--azteca-gray);
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.table-hover tbody tr:hover {
+  background: linear-gradient(90deg, #f9fff9 0%, #f0fff0 100%);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* ===== BOTONES DE ACCIONES ===== */
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  min-width: 40px;
+  font-weight: 600;
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, var(--azteca-green-light), var(--azteca-green));
+  border: none;
+  color: white;
+  box-shadow: 0 2px 8px var(--azteca-shadow);
+}
+
+.btn-warning:hover {
+  background: linear-gradient(135deg, var(--azteca-green), var(--azteca-green-dark));
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 168, 89, 0.3);
+  color: white;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #6d6d6d, #4a4a4a);
+  border: none;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #4a4a4a, #2d2d2d);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  color: white;
+}
+
+.gap-2 {
+  gap: 8px;
+}
+
+/* ===== MODAL ===== */
+.modal.show.d-block {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+  background: rgba(0, 0, 0, 0.6) !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  animation: slideDown 0.3s ease;
+  border-radius: 16px !important;
+  border: 2px solid var(--azteca-green);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+@keyframes slideDown {
+  from { 
+    transform: translateY(-40px); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--azteca-green), var(--azteca-green-dark)) !important;
+  border-bottom: none;
+  padding: 20px 25px;
+}
+
+.modal-title {
+  color: white !important;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.btn-close-white {
+  filter: brightness(0) invert(1);
+}
+
+.modal-body {
+  padding: 25px;
+  background: #fafafa;
+}
+
+/* ===== FORMULARIO ===== */
+.form-label {
+  color: var(--azteca-dark);
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.form-control {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.form-control:focus {
+  border-color: var(--azteca-green);
+  box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.15);
+  background: white;
+}
+
+.text-danger {
+  font-size: 0.85rem;
+  margin-top: 4px;
+  color: #dc3545;
+}
+
+/* ===== BOTONES DEL FORMULARIO ===== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--azteca-green), var(--azteca-green-dark)) !important;
+  border: none !important;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 4px 12px var(--azteca-shadow);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--azteca-green-light), var(--azteca-green)) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 168, 89, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-outline-secondary {
+  border: 2px solid #d0d0d0;
+  color: var(--azteca-gray);
+  background: white;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-outline-secondary:hover:not(:disabled) {
+  background: #f5f5f5;
+  border-color: #b0b0b0;
+  color: var(--azteca-dark);
+  transform: translateY(-2px);
+}
+
+/* ===== ALERTAS ===== */
+.alert {
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  border-left: 4px solid var(--azteca-green);
+}
+
+.alert-success {
+  background: linear-gradient(90deg, #e8f8f0, #d4f4e2);
+  border-left-color: var(--azteca-green);
+  color: var(--azteca-green-dark);
+}
+
+.alert-danger {
+  background: linear-gradient(90deg, #fff5f5, #fee);
+  border-left-color: #dc3545;
+  color: #c82333;
+}
+
+/* ===== SWEETALERT2 ===== */
+.swal-front {
+  z-index: 10000 !important;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+/* Tablets (768px - 991px) */
+@media (max-width: 991px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  
+  .btn-success {
+    width: 100%;
+    margin-top: 10px;
+  }
+  
+  .table thead th {
+    font-size: 0.85rem;
+    padding: 12px 8px;
+  }
+  
+  .table tbody td {
+    font-size: 0.85rem;
+    padding: 10px 8px;
+  }
+
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    min-width: 36px;
+  }
+}
+
+/* Móviles (576px - 767px) */
+@media (max-width: 767px) {
+  .container-fluid {
+    padding: 10px;
+  }
+  
+  h1 {
+    font-size: 1.3rem;
+  }
+  
+  .table-responsive {
+    margin-top: 15px;
+  }
+  
+  .table {
+    font-size: 0.8rem;
+  }
+  
+  .table thead th {
+    font-size: 0.75rem;
+    padding: 10px 6px;
+    white-space: nowrap;
+  }
+  
+  .table tbody td {
+    font-size: 0.75rem;
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+
+  .btn-sm {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    min-width: 32px;
+  }
+
+  .gap-2 {
+    gap: 4px;
+  }
+  
+  .modal-dialog {
+    margin: 10px;
+  }
+  
+  .modal-header {
+    padding: 15px 20px;
+  }
+  
+  .modal-body {
+    padding: 20px;
+  }
+  
+  .modal-title {
+    font-size: 1.1rem;
+  }
+  
+  .form-label {
+    font-size: 0.9rem;
+  }
+  
+  .form-control {
+    font-size: 0.9rem;
+    padding: 8px 10px;
+  }
+  
+  .btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Móviles pequeños (max 575px) */
+@media (max-width: 575px) {
+  h1 {
+    font-size: 1.2rem;
+  }
+  
+  .btn-success {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+
+  .d-flex.justify-content-center {
+    flex-direction: column;
+  }
+
+  .btn-sm {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  
+  .col-md-6 {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  
+  .modal-header {
+    padding: 12px 15px;
+  }
+  
+  .modal-body {
+    padding: 15px;
+  }
+  
+  .text-danger {
+    font-size: 0.75rem;
+  }
+  
+  .btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ===== MEJORAS DE UX ===== */
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.modal {
+  transition: opacity 0.3s ease;
+}
+
+.table-hover tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.form-control:focus,
+.btn:focus {
+  outline: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+  }
+  
+  .form-control {
+    min-height: 44px;
+  }
+
+  .btn-sm {
+    min-height: 40px;
+  }
+}
+
+.btn[title] {
+  position: relative;
+}
+
+.btn-warning:active {
+  background: linear-gradient(135deg, var(--azteca-green-dark), var(--azteca-green));
+}
+
+.btn-danger:active {
+  background: linear-gradient(135deg, #2d2d2d, #4a4a4a);
+}
+
+td .d-flex {
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== DETALLES PREMIUM ===== */
+
+/* Efecto shine en botones principales */
+.btn-success::before,
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn-success:hover::before,
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-success,
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Línea decorativa en el header */
+.modal-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+}
+
+/* Sombra suave en hover de filas */
+.table-hover tbody tr:hover {
+  box-shadow: inset 0 0 20px rgba(0, 168, 89, 0.05);
+}
+
+/* Badge style para IDs */
+.table tbody td:first-child {
+  font-weight: 600;
+  color: var(--azteca-green);
+}

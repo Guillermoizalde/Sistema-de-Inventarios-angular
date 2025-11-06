@@ -1,0 +1,22 @@
+<h2>Listado de Clientes</h2>
+
+<table border="1" *ngIf="clientes.length > 0; else sinDatos">
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Fecha Nacimiento</th>
+    <th>Celular</th>
+    <th>Correo Electrónico</th>
+  </tr>
+  <tr *ngFor="let c of clientes">
+    <td>{{ c.id }}</td>
+    <td>{{ c.nombre }}</td>
+    <td>{{ c.fechaNacimiento | date }}</td>
+    <td>{{ c.celular }}</td>
+    <td>{{ c.correoElectronico }}</td>
+  </tr>
+</table>
+
+<ng-template #sinDatos>
+  <p>No hay clientes registrados.</p>
+</ng-template>
